@@ -1,0 +1,170 @@
+.\" Man page for portwho
+.\" Contact the maintainer for corrections.
+.TH PORTWHO 1 "2026-07-07" "portwho 1.0" "User Commands"
+.SH NAME
+portwho \- live sockets, connections and per-connection throughput in a terminal UI
+.SH SYNOPSIS
+.B portwho
+.RI [ options ]
+.SH DESCRIPTION
+.B portwho
+is an interactive, full-screen terminal (ncurses) monitor that unifies in a
+single navigable view what usually requires
+.BR ss (8),
+.BR lsof (8)
+and
+.BR nethogs (8):
+every listening socket and active connection (TCP and UDP, IPv4 and IPv6), the
+process behind each socket (PID, command, owning user), and the
+.B live per-connection throughput
+(RX/s and TX/s).
+.PP
+Data is obtained from the kernel via
+.B NETLINK_SOCK_DIAG
+(the same mechanism used by
+.BR ss (8)),
+which returns addresses, socket state, owning uid, inode and the
+.B tcp_info
+byte counters in a single query. Throughput is computed as the delta of the
+cumulative byte counters between two refreshes \(em no packet capture and no
+.B CAP_NET_RAW
+are required. If netlink is unavailable,
+.B portwho
+falls back to parsing
+.IR /proc/net/tcp ", " /proc/net/tcp6 ", " /proc/net/udp " and " /proc/net/udp6 .
+.PP
+Sockets are attributed to processes by scanning
+.I /proc/<pid>/fd
+for
+.B socket:[inode]
+symlinks. Run as a normal user you see full detail for your own sockets; run
+with
+.BR sudo (8)
+to attribute and measure sockets owned by other users too.
+.SH OPTIONS
+.TP
+.BR \-i ", " \-\-interval " " \fIMS\fR
+Auto-refresh interval in milliseconds (default: 1500).
+.TP
+.BR \-d ", " \-\-dns
+Resolve remote addresses via reverse DNS at startup. Lookups are blocking, so
+this is off by default; results are cached (including negative results).
+.TP
+.BR \-l ", " \-\-listen
+Start filtered to listening (LISTEN) sockets only.
+.TP
+.B \-\-dump
+Print a single plain-text snapshot to standard output and exit (no TUI).
+Two samples are taken about one second apart so that throughput can be shown.
+Useful for scripting and for use over a non-interactive session.
+.TP
+.B \-\-json
+Print a single snapshot as a JSON array of socket objects and exit (no TUI).
+Suitable for piping into tools such as
+.BR jq (1).
+.TP
+.BR \-h ", " \-\-help
+Print a short usage summary and exit.
+.SH INTERACTIVE COMMANDS
+While the TUI is running the following keys are available:
+.TP
+.B Up, Down, PgUp, PgDn, Home, End
+Move the selection through the table.
+.TP
+.B s
+Cycle the sort column (proto, state, local, remote, RX/s, TX/s, PID, process).
+.TP
+.B S
+Reverse the sort direction.
+.TP
+.B /
+Text filter: matches against address, port, process, user and state. Press
+Enter to apply; an empty filter clears it.
+.TP
+.B l
+Toggle showing only LISTEN sockets.
+.TP
+.B t
+Cycle the protocol filter: all, then TCP only, then UDP only.
+.TP
+.B d
+Toggle reverse-DNS resolution of remote addresses.
+.TP
+.B k
+Send
+.B SIGTERM
+to the process owning the selected socket, after a confirmation prompt.
+.TP
+.B r
+Refresh immediately.
+.TP
+.B q
+Quit.
+.SH COLUMNS
+.TP
+.B PROT
+Transport protocol: \fBtcp\fR or \fBudp\fR.
+.TP
+.B STATE
+Socket state (for TCP): \fBLISTEN\fR, \fBESTAB\fR, \fBTIME_WAIT\fR,
+\fBCLOSE_WAIT\fR, \fBSYN_SENT\fR, and so on.
+.TP
+.B LOCAL ", " REMOTE
+Local and remote endpoint as \fIaddress:port\fR (IPv6 addresses are shown in
+brackets). With reverse DNS enabled, the remote host name replaces the address
+when available.
+.TP
+.B RX/s ", " TX/s
+Receive and transmit rate for the connection, derived from the TCP byte
+counters. UDP sockets have no such counters and show \fB\-\fR.
+.TP
+.B PID ", " PROCESS ", " USER
+The owning process id, command name and user. A PID of \fB\-1\fR (shown as
+\fB\-\fR) means the socket is owned by another user and could not be attributed
+without elevated privileges.
+.PP
+Rows are colour-coded by state: LISTEN in green, ESTABLISHED in cyan, and the
+closing/wait states in yellow. The detail panel for the selected socket shows
+the smoothed RTT, retransmit count, total bytes transferred, and a throughput
+sparkline of recent samples.
+.SH EXAMPLES
+.TP
+Show only what is listening on the machine:
+.B portwho \-l
+.TP
+Watch which connection is busiest (default sort is TX/s, descending):
+.B portwho
+.TP
+Resolve remote host names as well:
+.B portwho \-d
+.TP
+List the top talkers non-interactively and filter with jq:
+.B portwho \-\-json | jq '.[] | select(.tx_bytes_per_s > 100000)'
+.SH FILES
+.TP
+.I /proc/net/tcp, /proc/net/tcp6, /proc/net/udp, /proc/net/udp6
+Fallback data source when netlink is unavailable.
+.TP
+.I /proc/<pid>/fd/
+Scanned to attribute sockets to processes.
+.SH EXIT STATUS
+Returns 0 on success and non-zero on a usage error.
+.SH SECURITY
+.B portwho
+opens no sockets of its own, runs no external commands and accepts no remote
+input. The only privileged action is sending
+.B SIGTERM
+to a process you select and confirm. Reverse DNS (which performs outbound
+resolver queries) is off by default. See the SECURITY.md file in the
+distribution for the full threat model.
+.SH SEE ALSO
+.BR ss (8),
+.BR lsof (8),
+.BR nethogs (8),
+.BR netstat (8),
+.BR jq (1)
+.SH AUTHOR
+Written by Vittorio Pinti.
+.SH COPYRIGHT
+MIT License. This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.

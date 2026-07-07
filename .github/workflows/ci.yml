@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libncursesw5-dev pkg-config
+
+      - name: Build (library + CLI)
+        run: make
+
+      - name: Run unit tests
+        run: make test
+
+      - name: Static analysis (gcc -fanalyzer)
+        run: |
+          for f in src/model.c src/diag.c src/hist.c src/ui.c src/main.c; do
+            gcc -fanalyzer -Iinclude -Isrc -O2 -std=c11 \
+                $(pkg-config --cflags ncursesw) -c "$f" -o /dev/null
+          done
+
+      - name: Verify no build artifacts are tracked
+        run: |
+          if git ls-files --error-unmatch portwho libportwho.a 2>/dev/null; then
+            echo "::error::compiled artifacts must not be committed"; exit 1
+          fi
+          echo "OK: no compiled artifacts tracked"

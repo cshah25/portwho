@@ -1,0 +1,18 @@
+# Build artifacts — never commit compiled output.
+# NOTE: these are the *compiled* binaries (no extension). The test *sources*
+# (tests/*.c) are tracked; CI rebuilds these with `make test`.
+*.o
+*.a
+*.so
+*.so.*
+/portwho
+/tests/test_model
+/tests/test_hist
+
+# Editor / OS cruft
+*.swp
+*~
+.DS_Store
+
+# Development-only workflow artifacts (superpowers) — not part of the project
+docs/superpowers/
