@@ -44,5 +44,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Build hardening: stack protector, `_FORTIFY_SOURCE=2`, full RELRO, PIE,
   non-executable stack.
 
-[Unreleased]: https://example.com/portwho/compare/v1.0.0...HEAD
-[1.0.0]: https://example.com/portwho/releases/tag/v1.0.0
+[Unreleased]: https://github.com/vpintidev/portwho/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/vpintidev/portwho/releases/tag/v1.0.0

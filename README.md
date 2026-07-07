@@ -1,7 +1,6 @@
 # portwho
 
-<!-- Replace OWNER with your GitHub user/org once the repo is published. -->
-[![CI](https://github.com/OWNER/portwho/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/portwho/actions/workflows/ci.yml)
+[![CI](https://github.com/vpintidev/portwho/actions/workflows/ci.yml/badge.svg)](https://github.com/vpintidev/portwho/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Live sockets, connections and per-connection throughput — in one ncurses TUI.**
