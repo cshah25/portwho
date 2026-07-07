@@ -51,11 +51,16 @@ and are git-ignored. Never add them to a commit.
 
 ## Submitting changes
 
-1. Create a topic branch.
-2. Keep commits focused; write clear messages.
-3. Ensure `make && make test` pass locally (CI runs the same on every PR).
-4. Open a pull request describing the problem and the change. If it fixes a
-   bug, describe how to reproduce it.
+1. **Fork** the repository and clone your fork (external contributors do not
+   need write access to this repo).
+2. Create a topic branch off `main`.
+3. Keep commits focused; write clear messages.
+4. Ensure `make && make test` pass locally (CI runs the same on every PR).
+5. Push to your fork and open a pull request describing the problem and the
+   change. If it fixes a bug, describe how to reproduce it.
+
+`main` is protected: every change lands through a pull request, and the CI
+check must be green before a PR can be merged.
 
 ## Security issues
 
