@@ -1,6 +1,6 @@
 # portwho
 
-[![CI](https://github.com/vpintidev/portwho/actions/workflows/ci.yml/badge.svg)](https://github.com/vpintidev/portwho/actions/workflows/ci.yml)
+[![CI](https://github.com/vpintidev/portwho/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vpintidev/portwho/actions/workflows/ci.yml?query=branch%3Amain)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Live sockets, connections and per-connection throughput — in one ncurses TUI.**
@@ -187,8 +187,7 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [CHANGELOG.md](CHANGELOG.md); CI (build, unit tests, static analysis) runs on
 every push and pull request.
 
-Learning how it is built? There is a step-by-step tutorial series (Italian) in
-[`tutorial/`](tutorial/), and an end-user guide in
+Using it day to day? There is an end-user guide in
 [`docs/GUIDE.en.md`](docs/GUIDE.en.md).
 
 ## License

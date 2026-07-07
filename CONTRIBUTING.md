@@ -16,7 +16,6 @@ portwho/
 ├── tests/             # unit tests for the pure/core functions
 ├── man/               # manual page (portwho.1)
 ├── docs/              # user guide, design notes
-├── tutorial/          # step-by-step build tutorial (Italian)
 └── Makefile
 ```
 
