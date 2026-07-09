@@ -113,6 +113,15 @@ static void test_json_escape(void)
     CHECK(strcmp(out, "plain") == 0, "json: plain passthrough");
 }
 
+static void test_state_name(void)
+{
+    CHECK(strcmp(state_name(ST_LISTEN), "LISTEN") == 0, "state: LISTEN");
+    CHECK(strcmp(state_name(ST_NEW_SYN_RECV), "SYN_RECV") == 0, "state: 12=SYN_RECV");
+    /* kernel >= 6.11 sock_diag pseudo-state; must not read as UNKNOWN */
+    CHECK(strcmp(state_name(ST_BOUND_INACTIVE), "BOUND") == 0, "state: 13=BOUND");
+    CHECK(strcmp(state_name(999), "UNKNOWN") == 0, "state: out-of-range=UNKNOWN");
+}
+
 int main(void)
 {
     test_parse_ipv4();
@@ -121,6 +130,7 @@ int main(void)
     test_sort();
     test_spark();
     test_json_escape();
+    test_state_name();
     printf("\n%s (%d failure%s)\n",
            failures ? "TESTS FAILED" : "ALL TESTS PASSED",
            failures, failures == 1 ? "" : "s");

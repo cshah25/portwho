@@ -48,6 +48,7 @@ const char *state_name(int state)
     case ST_LISTEN:       return "LISTEN";
     case ST_CLOSING:      return "CLOSING";
     case ST_NEW_SYN_RECV: return "SYN_RECV";
+    case ST_BOUND_INACTIVE: return "BOUND";
     default:              return "UNKNOWN";
     }
 }

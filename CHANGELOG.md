@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `diag_cleanup()` to release the reverse-DNS cache.
 
 ### Fixed
+- Recognize the `TCP_BOUND_INACTIVE` sock_diag pseudo-state (kernel >= 6.11):
+  state 13 now displays as `BOUND` instead of `UNKNOWN`.
 - Adversarial code review (5 confirmed issues):
   - **Terminal escape-sequence injection**: control bytes in process names and
     reverse-DNS host names are now stripped at ingestion.
