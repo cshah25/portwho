@@ -5,7 +5,9 @@
 #include <stddef.h>
 #include <sys/types.h>
 
-/* TCP connection states (kernel include/net/tcp_states.h ordering). */
+/* TCP connection states, matching the kernel's include/net/tcp_states.h values
+ * (idiag_state from sock_diag uses this numbering). Prefixed ST_ instead of
+ * TCP_ to avoid clashing with the TCP_* enum in <netinet/tcp.h>. */
 enum tcp_state {
     ST_ESTABLISHED = 1,
     ST_SYN_SENT,
@@ -19,6 +21,7 @@ enum tcp_state {
     ST_LISTEN,
     ST_CLOSING,
     ST_NEW_SYN_RECV,
+    ST_BOUND_INACTIVE,   /* pseudo-state for inet_diag, kernel >= 6.11 */
     ST_MAX
 };
 
