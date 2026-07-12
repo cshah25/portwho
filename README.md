@@ -5,7 +5,9 @@
 
 **Live sockets, connections and per-connection throughput — in one ncurses TUI.**
 
-Answering *"who is listening on this port, and who is talking to whom right now?"*
+![portwho in action](docs/demo.gif)
+
+Answering _"who is listening on this port, and who is talking to whom right now?"_
 on Linux normally means stitching together `ss`, `lsof`, `nethogs` and
 `netstat`. `portwho` unifies them into a single navigable view:
 
@@ -20,23 +22,20 @@ on Linux normally means stitching together `ss`, `lsof`, `nethogs` and
 `ncursesw`.
 
 ```
- portwho  71 sockets  [netlink]
+portwho  68 sockets  [netlink]
 PROT STATE     LOCAL                    REMOTE                       RX/s     TX/s     PID PROCESS         USER
-tcp  ESTAB     127.0.0.1:39999          127.0.0.1:51366                 -   628.6M  272630 nc              vittorio
-tcp  ESTAB     192.168.1.129:52778      160.79.104.10:443            2.1K     512B  249610 chrome          vittorio
-tcp  LISTEN    127.0.0.1:5912           0.0.0.0:0                       -        -  250316 code            vittorio
+tcp  ESTAB     127.0.0.1:8080           127.0.0.1:51366                 -   628.6M  272630 nginx           www-data
+tcp  ESTAB     10.0.0.12:52778          93.184.216.34:443            2.1K     512B  249610 app-worker      deploy
+tcp  LISTEN    127.0.0.1:5432           0.0.0.0:0                       -        -  250316 postgres        postgres
 udp  CLOSE     0.0.0.0:41641            0.0.0.0:0                       -        -      -1 -               root
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
- TCP  local 192.168.1.129:52778  remote 160.79.104.10:443
- state ESTAB  pid 249610 (chrome)  user vittorio  inode 1892344
- rtt 18.4 ms  retrans 0  tx_total 91020 B  rx_total 1348771 B
- q:quit  s:sort(TX/s↓)  /:filter  l:listen  t:proto  d:dns(off)  k:kill  r:refresh
+ TCP  local 10.0.0.12:52778  remote 93.184.216.34:443
 ```
 
 ## Why it exists
 
-There is no small, open-source, dependency-free tool that shows *listening
-sockets + active connections + process attribution + live throughput* together
+There is no small, open-source, dependency-free tool that shows _listening
+sockets + active connections + process attribution + live throughput_ together
 in a terminal. `ss` has no process throughput, `nethogs` has no socket/state
 view, `lsof` has no live rates. `portwho` is the one screen a sysadmin, devops
 or pentester actually wants.
@@ -95,18 +94,18 @@ portwho --json | jq '.[] | select(.tx_bytes_per_s > 100000) | {process, remote, 
 
 ### Keys
 
-| Key | Action |
-|-----|--------|
-| `↑ ↓` `PgUp` `PgDn` `Home` `End` | navigate |
-| `s` | cycle sort column |
-| `S` | reverse sort direction |
-| `/` | text filter (matches address, port, process, user, state) |
-| `l` | toggle LISTEN-only |
-| `t` | cycle protocol filter (all → tcp → udp) |
-| `d` | toggle reverse-DNS resolution |
-| `k` | send `SIGTERM` to the selected socket's process (with confirmation) |
-| `r` | refresh now |
-| `q` | quit |
+| Key                              | Action                                                              |
+| -------------------------------- | ------------------------------------------------------------------- |
+| `↑ ↓` `PgUp` `PgDn` `Home` `End` | navigate                                                            |
+| `s`                              | cycle sort column                                                   |
+| `S`                              | reverse sort direction                                              |
+| `/`                              | text filter (matches address, port, process, user, state)           |
+| `l`                              | toggle LISTEN-only                                                  |
+| `t`                              | cycle protocol filter (all → tcp → udp)                             |
+| `d`                              | toggle reverse-DNS resolution                                       |
+| `k`                              | send `SIGTERM` to the selected socket's process (with confirmation) |
+| `r`                              | refresh now                                                         |
+| `q`                              | quit                                                                |
 
 ## Use as a library
 
