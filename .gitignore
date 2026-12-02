@@ -16,3 +16,6 @@
 
 # Development-only workflow artifacts (superpowers) — not part of the project
 docs/superpowers/
+
+# Nix build output symlink
+/result
